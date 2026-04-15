@@ -2,9 +2,9 @@
   <div class="app-shell">
     <header class="topbar">
       <div>
-        <p class="eyebrow">Лабораторная работа №8</p>
-        <h1>Интеграция frontend и backend</h1>
-        <p class="subtitle">SPA-приложение Vue 3 для управления книгами через FastAPI REST API.</p>
+        <p class="eyebrow">Лабораторная работа №10</p>
+        <h1>Плановые задачи в FastAPI-приложении</h1>
+        <p class="subtitle">Vue 3 + FastAPI приложение с автоматической очисткой устаревших временных записей по расписанию.</p>
       </div>
       <nav class="nav-actions">
         <RouterLink to="/" class="nav-link">Каталог</RouterLink>

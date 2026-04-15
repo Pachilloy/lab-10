@@ -7,6 +7,10 @@ defineProps({
 })
 
 const emit = defineEmits(['remove'])
+
+const formatDate = (value) => {
+  return new Date(value).toLocaleString('ru-RU')
+}
 </script>
 
 <template>
@@ -20,6 +24,8 @@ const emit = defineEmits(['remove'])
           <th>Жанр</th>
           <th>Год</th>
           <th>Цена</th>
+          <th>Создана</th>
+          <th>Автоочистка</th>
           <th>Действия</th>
         </tr>
       </thead>
@@ -31,6 +37,12 @@ const emit = defineEmits(['remove'])
           <td>{{ book.genre }}</td>
           <td>{{ book.year }}</td>
           <td>{{ book.price }} ₽</td>
+          <td>{{ formatDate(book.created_at) }}</td>
+          <td>
+            <span :class="book.auto_cleanup ? 'badge badge--warning' : 'badge badge--success'">
+              {{ book.auto_cleanup ? 'Да' : 'Нет' }}
+            </span>
+          </td>
           <td class="actions-cell">
             <RouterLink :to="`/edit/${book.id}`" class="button button--secondary">Изменить</RouterLink>
             <button class="button button--danger" @click="emit('remove', book.id)">Удалить</button>
