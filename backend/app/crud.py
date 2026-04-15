@@ -1,4 +1,7 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy.orm import Session
+
 from . import models, schemas
 
 
@@ -36,3 +39,17 @@ def delete_book(db: Session, book_id: int):
     db.delete(db_book)
     db.commit()
     return db_book
+
+
+def delete_expired_books(db: Session, retention_seconds: int) -> int:
+    cutoff = datetime.now(timezone.utc) - timedelta(seconds=retention_seconds)
+    expired_books = (
+        db.query(models.Book)
+        .filter(models.Book.auto_cleanup.is_(True), models.Book.created_at < cutoff)
+        .all()
+    )
+    deleted_count = len(expired_books)
+    for book in expired_books:
+        db.delete(book)
+    db.commit()
+    return deleted_count

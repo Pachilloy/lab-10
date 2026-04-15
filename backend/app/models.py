@@ -1,4 +1,7 @@
-from sqlalchemy import Column, Float, Integer, String
+from datetime import datetime, timezone
+
+from sqlalchemy import Boolean, Column, DateTime, Float, Integer, String
+
 from .database import Base
 
 
@@ -11,3 +14,5 @@ class Book(Base):
     genre = Column(String(60), nullable=False)
     price = Column(Float, nullable=False)
     year = Column(Integer, nullable=False)
+    auto_cleanup = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc), index=True)
